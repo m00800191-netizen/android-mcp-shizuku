@@ -204,6 +204,8 @@ MCP_KEY_PASSWORD=…
 
 CI does the same from repository secrets: `MCP_KEYSTORE_BASE64` (the keystore, base64), `MCP_KEYSTORE_PASSWORD`, `MCP_KEY_ALIAS`, `MCP_KEY_PASSWORD`. Every push builds the tests, the debug APK and the signed release APK, and uploads them as artifacts.
 
+The release key was generated for this project and exists only in this repository's Actions secrets. If those secrets are lost, the next build gets a new key, Android refuses to update the installed app in place, and the phone needs an uninstall and reinstall.
+
 ## Known limits and what comes next
 
 - **Untested on hardware.** The first real-device pass should check Shizuku start/stop across reboots, `uiautomator dump` timing, screenshot size, and whether the foreground service survives Doze and battery optimisation.
