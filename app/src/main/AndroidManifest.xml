@@ -41,6 +41,11 @@
                 android:value="Local MCP tool server bound to loopback for on-device automation" />
         </service>
 
+        <!-- Shizuku starts this in its own process; it must be declared, never exported. -->
+        <service
+            android:name=".android.ShellService"
+            android:exported="false" />
+
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"

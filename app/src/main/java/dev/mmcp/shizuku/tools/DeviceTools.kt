@@ -57,7 +57,7 @@ class DeviceTools(
                     .put("level_percent", battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY))
                     .put("charging", battery.isCharging)
                     .put("status", battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_STATUS))
-                    .put("temperature_c", battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_TEMPERATURE) / 10.0)
+                    .put("temperature_c", batteryTemperature())
             )
         }
 
@@ -113,6 +113,20 @@ class DeviceTools(
 
         payload.put("server", serverInfo())
         return ToolResult.json(payload)
+    }
+
+    /** BatteryManager has no temperature property; it comes from the sticky broadcast. */
+    private fun batteryTemperature(): Any {
+        return try {
+            val intent = context.registerReceiver(
+                null,
+                android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED),
+            )
+            val tenths = intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1) ?: -1
+            if (tenths < 0) JSONObject.NULL else tenths / 10.0
+        } catch (t: Throwable) {
+            JSONObject.NULL
+        }
     }
 
     private fun addresses(): JSONArray {

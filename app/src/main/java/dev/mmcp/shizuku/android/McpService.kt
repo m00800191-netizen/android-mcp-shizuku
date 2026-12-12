@@ -129,7 +129,7 @@ class McpService : Service() {
 
         Thread {
             try {
-                val shell = ShizukuShell()
+                val shell = ShizukuShell(this)
                 val dispatcher = McpDispatcher(
                     registry = Toolset.build(this, shell) { serverJson() },
                     serverName = "android-mcp-shizuku",

@@ -153,7 +153,7 @@ If the token leaks, tap **New token** in the app; every client must be updated.
 
 ## What Shizuku can and cannot do
 
-Shizuku starts a process with the privileges of adb shell by asking the system's `app_process` to run its server. Through its binder you get `Runtime.exec`-equivalent calls as that identity.
+Shizuku starts a process with the privileges of adb shell by asking the system's `app_process` to run its server. This app asks Shizuku to run a small user service (`ShellService`) inside that process, so the commands it launches inherit Shizuku's identity.
 
 **Can:** run `pm`, `am`, `cmd`, `settings`, `input`, `uiautomator`, `screencap`, `dumpsys`; read `/sdcard` and most system paths; write `/data/local/tmp`; force-stop and start apps in the background (which ordinary apps cannot do on Android 10+); grant runtime permissions with `pm grant`.
 
@@ -177,7 +177,7 @@ MainActivity (setup: token, port, Shizuku grant)
                                     ├── ShellTools   ─┐
                                     ├── FileTools     │
                                     ├── AppTools      ├── ShellExecutor
-                                    ├── InputTools    │        └── ShizukuShell → Shizuku.newProcess
+                                    ├── InputTools    │        └── ShizukuShell → IRemoteShell user service (Shizuku starts ShellService in its own process)
                                     └── DeviceTools  ─┘
 ```
 
