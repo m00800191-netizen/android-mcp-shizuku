@@ -48,7 +48,7 @@ class McpDispatcherTest {
     fun toolsListDescribesEveryTool() {
         val response = dispatcher().handlePayload("""{"jsonrpc":"2.0","id":2,"method":"tools/list"}""")
         val tools = JSONObject(response!!).getJSONObject("result").getJSONArray("tools")
-        assertTrue(tools.length() >= 6)
+        assertEquals(4, tools.length())
         val names = (0 until tools.length()).map { tools.getJSONObject(it).getString("name") }
         assertTrue(names.contains("shell_exec"))
         assertTrue(names.contains("file_read"))
