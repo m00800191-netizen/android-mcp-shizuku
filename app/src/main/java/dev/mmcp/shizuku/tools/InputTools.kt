@@ -120,11 +120,15 @@ class InputTools(private val shell: ShellExecutor) {
         val includeRaw = args.optBoolean("raw", false)
         val maxNodes = args.optInt("max_nodes", 300).coerceIn(1, 2000)
         val path = "/data/local/tmp/mcp_ui_dump.xml"
-        val result = shell.exec(
-            "uiautomator dump ${ShellQuote.single(path)} >/dev/null 2>&1 && cat ${ShellQuote.single(path)}",
-            30_000,
-        )
-        val xml = result.stdout.trim()
+        val command = "uiautomator dump ${ShellQuote.single(path)} >/dev/null 2>&1 && cat ${ShellQuote.single(path)}"
+        var result = shell.exec(command, 30_000)
+        var xml = result.stdout.trim()
+        if (xml.isEmpty()) {
+            // uiautomator refuses to dump while the window is animating; one retry covers most cases.
+            Thread.sleep(600)
+            result = shell.exec(command, 30_000)
+            xml = result.stdout.trim()
+        }
         if (xml.isEmpty()) {
             return ToolResult.error("uiautomator dump returned nothing: ${result.stderr.trim().ifBlank { "exit ${result.exitCode}" }}")
         }

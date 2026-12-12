@@ -13,7 +13,7 @@ Privileged work goes through [Shizuku](https://shizuku.rikka.app/), so the app n
 
 What is proven:
 
-- `./gradlew testDebugUnitTest` passes: 26 JVM tests over the JSON-RPC dispatcher, bearer-token auth, throttling, Host-header policy, shell quoting and the file tools.
+- `./gradlew testDebugUnitTest` passes: 27 JVM tests over the JSON-RPC dispatcher, bearer-token auth, throttling, Host-header policy, shell quoting and the file tools.
 - `./gradlew assembleDebug` and `assembleRelease` build cleanly in GitHub Actions (see `.github/workflows/build.yml`).
 - A signed release APK is produced by CI from repository secrets.
 
